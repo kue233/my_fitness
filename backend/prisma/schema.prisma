@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @db.VarChar(255)
+  email      String   @unique @db.VarChar(255)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  orders     Order[]
+
+  @@map("users") // 映射到真实数据库中的 users 表
+}
+
+model Product {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String       @db.VarChar(255)
+  description String?
+  price       Decimal      @db.Decimal(10, 2)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  
+  inventory   Inventory?
+  orderItems  OrderItem[]
+
+  @@map("products")
+}
+
+model Inventory {
+  productId String   @id @map("product_id") @db.Uuid
+  quantity  Int      @default(0)
+  status    String   @default("IN_STOCK") @db.VarChar(50)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz
+
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@map("inventory")
+}
+
+model Order {
+  id          String      @id @default(uuid()) @db.Uuid
+  userId      String?     @map("user_id") @db.Uuid
+  totalAmount Decimal     @map("total_amount") @db.Decimal(10, 2)
+  status      String      @db.VarChar(50)
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz
+
+  user        User?       @relation(fields: [userId], references: [id])
+  orderItems  OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String   @id @default(uuid()) @db.Uuid
+  orderId     String?  @map("order_id") @db.Uuid
+  productId   String?  @map("product_id") @db.Uuid
+  quantity    Int
+  priceAtTime Decimal  @map("price_at_time") @db.Decimal(10, 2)
+
+  order       Order?   @relation(fields: [orderId], references: [id])
+  product     Product? @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}

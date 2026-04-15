@@ -1,0 +1,26 @@
+# Ignore lockfiles and dependencies
+node_modules/
+.pnp.*
+.yarn/install-state.gz
+.yarn/unplugged/
+.yarn/cache/
+
+# Ignore environment variables
+.env
+.env.*
+!.env.example
+
+# Ignore build directories
+dist/
+build/
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore MacOS system files
+.DS_Store
+Thumbs.db
+
+# Exclude frontend for the backend container build to save context size
+frontend/

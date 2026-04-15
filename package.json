@@ -1,0 +1,21 @@
+{
+  "name": "electric-merchant",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "mcp-server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace merchant-frontend dev\" \"yarn workspace merchant-backend dev\"",
+    "build": "yarn workspace merchant-frontend build && yarn workspace merchant-backend build",
+    "dev:frontend": "yarn workspace merchant-frontend dev",
+    "dev:backend": "yarn workspace merchant-backend dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^10.1.0",
+    "typescript": "^6.0.2"
+  }
+}
