@@ -23,7 +23,7 @@ RUN yarn install --immutable
 COPY backend/ ./backend/
 
 # Generate the Prisma Client for production before starting the app
-RUN yarn workspace merchant-backend prisma generate
+RUN yarn workspace template-backend prisma generate
 
 # Set the environment variables for production
 ENV NODE_ENV=production
@@ -33,4 +33,4 @@ EXPOSE 8080
 
 # Run the web service on container startup
 # Using the workspace command to start the backend
-CMD ["yarn", "workspace", "merchant-backend", "start"]
+CMD ["yarn", "workspace", "template-backend", "start"]

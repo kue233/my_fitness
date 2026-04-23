@@ -1,5 +1,5 @@
 {
-  "name": "electric-merchant",
+  "name": "template",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
@@ -8,10 +8,10 @@
     "mcp-server"
   ],
   "scripts": {
-    "dev": "concurrently \"yarn workspace merchant-frontend dev\" \"yarn workspace merchant-backend dev\"",
-    "build": "yarn workspace merchant-frontend build && yarn workspace merchant-backend build",
-    "dev:frontend": "yarn workspace merchant-frontend dev",
-    "dev:backend": "yarn workspace merchant-backend dev"
+    "dev": "concurrently \"yarn workspace template-frontend dev\" \"yarn workspace template-backend dev\"",
+    "build": "yarn workspace template-frontend build && yarn workspace template-backend build",
+    "dev:frontend": "yarn workspace template-frontend dev",
+    "dev:backend": "yarn workspace template-backend dev"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
